@@ -33,7 +33,7 @@ export function ChapterRail(props: {
   }, [chapters]);
 
   return (
-    <aside className="sticky top-0 z-10 flex items-center gap-4 self-start border-b border-line bg-bg px-4 py-2.5 md:h-screen md:flex-col md:items-stretch md:overflow-auto md:border-r md:border-b-0 md:px-[18px] md:py-7">
+    <aside className="sticky top-0 min-w-0 z-10 flex items-center gap-4 self-start border-b border-line bg-bg px-4 py-2.5 md:h-screen md:flex-col md:items-stretch md:overflow-auto md:border-r md:border-b-0 md:px-[18px] md:py-7">
       <div>
         <Link
           href="/"
@@ -50,7 +50,7 @@ export function ChapterRail(props: {
       </div>
       <nav
         aria-label="Chapters"
-        className="flex gap-0.5 overflow-x-auto md:flex-col"
+        className="flex min-w-0 gap-0.5 overflow-x-auto md:flex-col"
       >
         {chapters.map((c, i) => (
           <a

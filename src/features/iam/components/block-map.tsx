@@ -1,8 +1,6 @@
-"use client";
+import { type Block, BlockPicker } from "@/components/block-picker";
 
-import { useState } from "react";
-
-const BLOCKS = [
+const BLOCKS: readonly Block[] = [
   {
     name: "Account",
     tag: "The building",
@@ -39,33 +37,8 @@ const BLOCKS = [
     what: "A password, an access key or temporary keys. It proves a request really comes from the identity it claims.",
     like: "The badge chip itself. Lose it, and someone else walks in as you.",
   },
-] as const;
+];
 
 export function BlockMap() {
-  const [selected, setSelected] = useState(1);
-  const block = BLOCKS[selected];
-  return (
-    <>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2.5">
-        {BLOCKS.map((b, i) => (
-          <button
-            key={b.name}
-            type="button"
-            aria-pressed={i === selected}
-            onClick={() => setSelected(i)}
-            className="choice grid gap-1 rounded-lg p-3 text-left"
-          >
-            <b className="font-display text-lg">{b.name}</b>
-            <span className="text-[13.5px] text-mute">{b.tag}</span>
-          </button>
-        ))}
-      </div>
-      <div className="grid min-h-[5.5em] content-start gap-2">
-        <p>{block.what}</p>
-        <p className="text-mute">
-          <b>Everyday comparison:</b> {block.like}
-        </p>
-      </div>
-    </>
-  );
+  return <BlockPicker blocks={BLOCKS} initial={1} />;
 }

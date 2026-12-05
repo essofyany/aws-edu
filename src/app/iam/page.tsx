@@ -10,7 +10,7 @@ import { HeroDesk } from "@/features/iam/components/hero-desk";
 import { PolicyAnatomy } from "@/features/iam/components/policy-anatomy";
 import { PolicyBuilder } from "@/features/iam/components/policy-builder";
 import { PolicySimulator } from "@/features/iam/components/policy-simulator";
-import { Quiz } from "@/features/iam/components/quiz";
+import { IamQuiz } from "@/features/iam/components/quiz";
 import { RoleWalkthrough } from "@/features/iam/components/role-walkthrough";
 import { SecurityCheckup } from "@/features/iam/components/security-checkup";
 
@@ -78,7 +78,7 @@ const POLICY_TYPES = [
 
 export default function IamPage() {
   return (
-    <div className="mx-auto grid max-w-[1180px] md:grid-cols-[230px_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] md:grid-cols-[230px_minmax(0,1fr)]">
       <ChapterRail
         service="IAM"
         caption="AWS field guide · service 01"
@@ -379,7 +379,7 @@ export default function IamPage() {
         <Chapter id="quiz" no="09" title="Quiz">
           <p>Seven questions. Each explains itself once you answer.</p>
           <Bench>
-            <Quiz />
+            <IamQuiz />
           </Bench>
         </Chapter>
       </main>

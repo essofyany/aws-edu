@@ -17,7 +17,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #0f131c;
     --panel: #171c28;
@@ -34,6 +34,23 @@
   }
 }
 
+/* Lets a host page force a theme with data-theme on <html>. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f131c;
+  --panel: #171c28;
+  --ink: #e8ecf4;
+  --mute: #98a2b6;
+  --line: #2c3446;
+  --accent: #8fa2ff;
+  --accent-soft: #222b52;
+  --allow: #4fcf8a;
+  --allow-soft: #143324;
+  --deny: #ff7d70;
+  --deny-soft: #3d1b18;
+  --code: #111620;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);
@@ -48,7 +65,8 @@
   --color-deny-soft: var(--deny-soft);
   --color-code: var(--code);
   --font-display:
-    "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
+    "Bricolage Grotesque Variable", "Bricolage Grotesque", "Arial Narrow",
+    system-ui, sans-serif;
   --font-sans:
     "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;

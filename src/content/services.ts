@@ -18,6 +18,14 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
+    slug: "vpc",
+    name: "VPC",
+    fullName: "Virtual Private Cloud",
+    blurb:
+      "Can this packet get from here to there. Zones, subnets, route tables, gateways and firewalls.",
+    ready: true,
+  },
+  {
     slug: "s3",
     name: "S3",
     fullName: "Simple Storage Service",
@@ -29,13 +37,6 @@ export const SERVICES: readonly ServiceEntry[] = [
     name: "EC2",
     fullName: "Elastic Compute Cloud",
     blurb: "Virtual servers.",
-    ready: false,
-  },
-  {
-    slug: "vpc",
-    name: "VPC",
-    fullName: "Virtual Private Cloud",
-    blurb: "Your private network.",
     ready: false,
   },
   {

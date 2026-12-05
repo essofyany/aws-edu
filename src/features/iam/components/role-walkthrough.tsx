@@ -1,15 +1,17 @@
-"use client";
-
-import { useState } from "react";
+import {
+  type Actor,
+  type WalkStep,
+  Walkthrough,
+} from "@/components/walkthrough";
 import { ACCOUNT_ID } from "../data/world";
 
-const ACTORS = [
+const ACTORS: readonly Actor[] = [
   { name: "App on EC2", note: "needs a report" },
   { name: "AWS STS", note: "hands out temporary keys" },
   { name: "S3 bucket", note: "acme-reports" },
-] as const;
+];
 
-const STEPS = [
+const STEPS: readonly WalkStep[] = [
   {
     actor: 0,
     title: "The app has no keys",
@@ -46,64 +48,8 @@ const STEPS = [
     text: "After an hour the credentials are useless. The server fetches fresh ones automatically. Nothing to rotate, and nothing permanent to steal.",
     wire: "Expired. A new set has already been issued.",
   },
-] as const;
+];
 
 export function RoleWalkthrough() {
-  const [index, setIndex] = useState(0);
-  const step = STEPS[index];
-  const last = index === STEPS.length - 1;
-
-  return (
-    <>
-      <div className="grid grid-cols-3 gap-2.5">
-        {ACTORS.map((a, i) => (
-          <div
-            key={a.name}
-            className={`rounded-lg border-[1.5px] p-3 text-center motion-safe:transition-all duration-200 ${
-              i === step.actor
-                ? "-translate-y-[3px] border-accent bg-accent-soft"
-                : "border-line bg-bg"
-            }`}
-          >
-            <b className="block font-display">{a.name}</b>
-            <span className="text-[13px] text-mute">{a.note}</span>
-          </div>
-        ))}
-      </div>
-      <div className="flex gap-1.5" aria-hidden="true">
-        {STEPS.map((s, i) => (
-          <i
-            key={s.title}
-            className={`h-[5px] w-[26px] rounded-sm ${i <= index ? "bg-accent" : "bg-line"}`}
-          />
-        ))}
-      </div>
-      <div aria-live="polite">
-        <h3 className="mb-1.5 text-[21px] font-bold">
-          {index + 1}. {step.title}
-        </h3>
-        <p>{step.text}</p>
-      </div>
-      <div className="min-h-[3.4em] rounded-lg border border-dashed border-line bg-code px-3 py-2.5 font-mono text-[13.5px] font-medium break-words">
-        {step.wire}
-      </div>
-      <div className="flex flex-wrap gap-2.5">
-        <button
-          type="button"
-          className="btn"
-          disabled={index === 0}
-          onClick={() => setIndex(index - 1)}
-        >
-          Back
-        </button>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() => setIndex(last ? 0 : index + 1)}
-        >
-          {last ? "Replay" : "Next step"}
-        </button>
-      </div>
-    </>
-  );
+  return <Walkthrough actors={ACTORS} steps={STEPS} />;
 }

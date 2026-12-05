@@ -5,6 +5,7 @@ Interactive lessons on AWS, one service at a time. Short chapters, plain words, 
 | Service | Route | Status |
 | --- | --- | --- |
 | IAM | `/iam` | ready |
+| VPC (networking) | `/vpc` | ready |
 
 ## Stack
 

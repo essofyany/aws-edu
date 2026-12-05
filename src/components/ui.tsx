@@ -78,7 +78,10 @@ export function Stamp(props: {
   allowed: boolean;
   small?: boolean;
   testId?: string;
+  /** [positive, negative] wording; defaults to Allow / Deny. */
+  labels?: readonly [string, string];
 }) {
+  const [yes, no] = props.labels ?? ["Allow", "Deny"];
   const tone = props.allowed
     ? "bg-allow-soft text-allow"
     : "bg-deny-soft text-deny";
@@ -90,7 +93,7 @@ export function Stamp(props: {
       data-testid={props.testId}
       className={`-rotate-6 motion-safe:animate-stamp rounded-lg border-4 border-current font-display leading-none font-extrabold tracking-[0.08em] uppercase ${size} ${tone}`}
     >
-      {props.allowed ? "Allow" : "Deny"}
+      {props.allowed ? yes : no}
     </div>
   );
 }

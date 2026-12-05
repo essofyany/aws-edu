@@ -7,7 +7,9 @@ test.beforeEach(async ({ page }) => {
 test("home page links to the IAM guide", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /IAM/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Who can do");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Who can do",
+  );
 });
 
 test("hero stamp follows the request", async ({ page }) => {
@@ -17,12 +19,16 @@ test("hero stamp follows the request", async ({ page }) => {
   await expect(stamp).toHaveText("Allow");
 });
 
-test("an explicit deny beats admin once Sara joins Developers", async ({ page }) => {
+test("an explicit deny beats admin once Sara joins Developers", async ({
+  page,
+}) => {
   await page.getByLabel("Who", { exact: true }).selectOption("sara");
   await expect(page.getByTestId("hero-stamp")).toHaveText("Allow");
 
   await page.getByLabel("Sara in Developers").check();
-  await expect(page.getByText("Sara can no longer delete production data")).toBeVisible();
+  await expect(
+    page.getByText("Sara can no longer delete production data"),
+  ).toBeVisible();
   await expect(page.getByTestId("hero-stamp")).toHaveText("Deny");
 });
 
