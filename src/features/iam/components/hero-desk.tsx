@@ -28,7 +28,7 @@ export function HeroDesk() {
   const groups = memberships[who].join(" + ") || "no group";
 
   return (
-    <div className="grid items-center gap-x-6 gap-y-[18px] rounded-[10px] border-[1.5px] border-ink bg-panel p-[22px] shadow-[6px_6px_0_var(--ink)] sm:grid-cols-[minmax(0,1fr)_auto]">
+    <div className="grid items-center gap-x-6 gap-y-[18px] rounded-[10px] border-[1.5px] border-ink bg-panel p-[22px] shadow-[6px_6px_0_var(--ink)] grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_auto]">
       <div className="font-display text-[clamp(20px,2.6vw,28px)] leading-normal font-bold">
         <select
           id="hero-who"

@@ -42,6 +42,14 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
+    slug: "containers",
+    name: "Containers",
+    fullName: "ECR, ECS and Fargate",
+    blurb:
+      "Will my task start, and stay up. Images, task definitions, services, deployments and capacity.",
+    ready: true,
+  },
+  {
     slug: "lambda",
     name: "Lambda",
     fullName: "AWS Lambda",

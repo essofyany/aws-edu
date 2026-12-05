@@ -8,6 +8,7 @@ Interactive lessons on AWS, one service at a time. Short chapters, plain words, 
 | VPC (networking) | `/vpc` | ready |
 | EC2 | `/ec2` | ready |
 | S3 | `/s3` | ready |
+| Containers (ECR, ECS, Fargate) | `/containers` | ready |
 
 ## Stack
 
