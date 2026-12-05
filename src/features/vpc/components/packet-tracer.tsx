@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CheckList } from "@/components/check-list";
 import { Stamp } from "@/components/ui";
 import { NODES } from "../data/network";
 import { type NetworkConfig, trace } from "../lib/packet-trace";
 import { useVpcStore } from "../store/vpc-store";
 import { REACH_LABELS } from "./hero-trace";
-import { HopList } from "./hop-list";
 import { type Journey, JourneySelect } from "./journey-select";
 
 const SWITCHES: readonly {
@@ -97,7 +97,7 @@ export function PacketTracer() {
           <p className="font-mono text-[13.5px] text-mute">
             from {NODES[journey.from].address} → to {NODES[journey.to].address}
           </p>
-          <HopList hops={result.hops} />
+          <CheckList checks={result.hops} />
           <div className="mt-1.5 flex flex-wrap items-center gap-4 border-t border-dashed border-line pt-3.5">
             <Stamp
               key={`${journey.from}-${journey.to}-${JSON.stringify(network)}`}

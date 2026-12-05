@@ -6,6 +6,8 @@ Interactive lessons on AWS, one service at a time. Short chapters, plain words, 
 | --- | --- | --- |
 | IAM | `/iam` | ready |
 | VPC (networking) | `/vpc` | ready |
+| EC2 | `/ec2` | ready |
+| S3 | `/s3` | ready |
 
 ## Stack
 
@@ -26,6 +28,7 @@ pnpm dev            # http://localhost:3000
 | `pnpm test` | Vitest unit tests |
 | `pnpm test:e2e` | Playwright (first run: `pnpm exec playwright install chromium`) |
 | `pnpm build` | Production build (`output: "standalone"`) |
+| `pnpm preview:build <slug>` | One lesson as a single HTML file in `dist/preview/` |
 
 ## Docker
 
@@ -38,7 +41,8 @@ docker compose up --build   # http://localhost:3000
 ```
 src/
   app/                 routes: / (service index), /<service>
-  components/          shared UI (Chapter, Bench, Stamp, ChapterRail, ...)
+  components/          shared UI and exercise shells (Chapter, Bench, Stamp, CheckList,
+                       Walkthrough, BlockPicker, PartsExplorer, Checkup, Quiz, ...)
   content/services.ts  the service index
   features/<service>/
     lib/               pure logic, unit-tested (written test-first)

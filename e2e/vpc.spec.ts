@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setRange } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/vpc");
@@ -22,14 +23,12 @@ test("zones: one server dies with its zone, two survive", async ({ page }) => {
 });
 
 test("cidr: a /24 has 251 usable addresses", async ({ page }) => {
-  const slider = page.getByLabel("Prefix length");
-  // Retry: a value set before React hydrates the page is not picked up.
-  await expect(async () => {
-    await slider.fill("24");
-    await expect(page.getByTestId("cidr-value")).toHaveText("10.0.0.0/24", {
-      timeout: 500,
-    });
-  }).toPass();
+  await setRange(
+    page.getByLabel("Prefix length"),
+    24,
+    page.getByTestId("cidr-value"),
+    "10.0.0.0/24",
+  );
   await expect(
     page.locator("#cidr").getByText("251", { exact: true }),
   ).toBeVisible();

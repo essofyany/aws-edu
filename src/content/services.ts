@@ -26,18 +26,20 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
-    slug: "s3",
-    name: "S3",
-    fullName: "Simple Storage Service",
-    blurb: "Buckets and objects.",
-    ready: false,
-  },
-  {
     slug: "ec2",
     name: "EC2",
     fullName: "Elastic Compute Cloud",
-    blurb: "Virtual servers.",
-    ready: false,
+    blurb:
+      "What survives when I press this button. Instance types, disks, the lifecycle, pricing and scaling.",
+    ready: true,
+  },
+  {
+    slug: "s3",
+    name: "S3",
+    fullName: "Simple Storage Service",
+    blurb:
+      "Who can open this file. Buckets, keys, versioning, storage classes and access.",
+    ready: true,
   },
   {
     slug: "lambda",
