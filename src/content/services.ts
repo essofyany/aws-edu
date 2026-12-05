@@ -50,6 +50,14 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
+    slug: "traffic",
+    name: "Traffic",
+    fullName: "Route 53, ACM and load balancers",
+    blurb:
+      "Where does this request end up. DNS records, routing policies, certificates, rules and health checks.",
+    ready: true,
+  },
+  {
     slug: "lambda",
     name: "Lambda",
     fullName: "AWS Lambda",

@@ -9,6 +9,7 @@ Interactive lessons on AWS, one service at a time. Short chapters, plain words, 
 | EC2 | `/ec2` | ready |
 | S3 | `/s3` | ready |
 | Containers (ECR, ECS, Fargate) | `/containers` | ready |
+| Traffic (Route 53, ACM, load balancers) | `/traffic` | ready |
 
 ## Stack
 
