@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* A security desk: every request ends in a rubber stamp (ALLOW / DENY). */
+:root {
+  --bg: #eef1f4;
+  --panel: #fbfcfd;
+  --ink: #131a2b;
+  --mute: #5a6478;
+  --line: #cdd4de;
+  --accent: #2f4bdc;
+  --accent-soft: #e1e6fb;
+  --allow: #17804a;
+  --allow-soft: #dcf1e5;
+  --deny: #c5352b;
+  --deny-soft: #f9e0dd;
+  --code: #f2f4f8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f131c;
+    --panel: #171c28;
+    --ink: #e8ecf4;
+    --mute: #98a2b6;
+    --line: #2c3446;
+    --accent: #8fa2ff;
+    --accent-soft: #222b52;
+    --allow: #4fcf8a;
+    --allow-soft: #143324;
+    --deny: #ff7d70;
+    --deny-soft: #3d1b18;
+    --code: #111620;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-allow: var(--allow);
+  --color-allow-soft: var(--allow-soft);
+  --color-deny: var(--deny);
+  --color-deny-soft: var(--deny-soft);
+  --color-code: var(--code);
+  --font-display:
+    "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-sans:
+    "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --animate-stamp: stamp 0.28s cubic-bezier(0.2, 1.6, 0.4, 1);
+
+  @keyframes stamp {
+    from {
+      transform: rotate(-6deg) scale(1.5);
+      opacity: 0.2;
+    }
+    to {
+      transform: rotate(-6deg) scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    line-height: 1.08;
+  }
+  p {
+    max-width: 66ch;
+  }
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+  code {
+    background: var(--code);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.05em 0.35em;
+  }
+  pre {
+    background: var(--code);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+  input,
+  select {
+    accent-color: var(--accent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    border: 1.5px solid var(--ink);
+    background: var(--panel);
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--accent-soft);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    filter: brightness(1.1);
+  }
+  .choice {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .choice[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+}

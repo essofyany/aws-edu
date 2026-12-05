@@ -1,0 +1,55 @@
+# AWS Field Guide
+
+Interactive lessons on AWS, one service at a time. Short chapters, plain words, and something to click in every one.
+
+| Service | Route | Status |
+| --- | --- | --- |
+| IAM | `/iam` | ready |
+
+## Stack
+
+Next.js (App Router) · TypeScript (strict) · Tailwind CSS v4 · Zustand · Vitest · Playwright · Biome · Docker · GitHub Actions
+
+## Run it
+
+```bash
+pnpm install
+pnpm dev            # http://localhost:3000
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm lint` | Biome lint + format check |
+| `pnpm format` | Biome autofix |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm test` | Vitest unit tests |
+| `pnpm test:e2e` | Playwright (first run: `pnpm exec playwright install chromium`) |
+| `pnpm build` | Production build (`output: "standalone"`) |
+
+## Docker
+
+```bash
+docker compose up --build   # http://localhost:3000
+```
+
+## Structure
+
+```
+src/
+  app/                 routes: / (service index), /<service>
+  components/          shared UI (Chapter, Bench, Stamp, ChapterRail, ...)
+  content/services.ts  the service index
+  features/<service>/
+    lib/               pure logic, unit-tested (written test-first)
+    data/              the sample world used by the lesson
+    store/             Zustand state shared between exercises
+    components/        one client component per exercise
+e2e/                   Playwright specs
+```
+
+## Adding a service
+
+1. Add it to `src/content/services.ts`.
+2. Write the logic test-first in `src/features/<slug>/lib`.
+3. Build the exercises in `src/features/<slug>/components`.
+4. Compose the page in `src/app/<slug>/page.tsx`.
