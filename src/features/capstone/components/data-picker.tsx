@@ -24,7 +24,7 @@ const DATA: readonly Situation[] = [
   {
     label: "Emails to the citizen",
     use: "the citizen's mailbox, outside your control",
-    why: "Once sent, an email cannot be protected or recalled, and a mailbox may be shared or watched. For a protection order that can put the applicant at risk. Consider sending a link that asks for the reference number in place of attachments, and let the applicant choose how to be contacted.",
+    why: "Today the documents travel inside the email as attached files. Once sent, a copy sits in the mailbox for good, and anyone who can open that mailbox can read the whole petition. For a protection order that person may be the one the applicant fears. The alternative is an email that contains no documents, only a link: the applicant opens it, enters the reference number, and downloads the files from the portal. The documents then never leave your bucket, the link can expire, and every download is recorded. It costs the applicant one extra step.",
   },
   {
     label: "Logs and metrics",

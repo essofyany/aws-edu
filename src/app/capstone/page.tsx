@@ -331,10 +331,11 @@ export default function CapstonePage() {
               because its outbound rules allow the VPC and nothing beyond.
             </div>
             <div className={SMALL_CARD}>
-              <b className={SMALL_TITLE}>The dashboard is not public</b>Its
-              hostname is served by the same edge, with a firewall rule that
-              accepts the court network&apos;s addresses only. Sign-in comes
-              after that, not instead of it.
+              <b className={SMALL_TITLE}>The dashboard is on the internet</b>
+              Staff can reach it from anywhere, so the network does not protect
+              it. Sign-in does: single sign-on with a second factor, short
+              sessions, a rate limit on the sign-in pages, and an audit trail of
+              every change.
             </div>
           </div>
         </Chapter>

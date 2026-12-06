@@ -49,7 +49,7 @@ export const PARTS: readonly Part[] = [
   {
     id: "staff",
     name: "Court staff",
-    aws: "a browser, on the court network",
+    aws: "a browser, anywhere",
     zone: "people",
     does: "Configure interviews, read analytics, update cases and submission statuses in the dashboard.",
     reliability:
@@ -77,7 +77,7 @@ export const PARTS: readonly Part[] = [
     reliability:
       "Absorbs traffic spikes and floods at the edge, long before they reach a task. Static files are served even if the origin is busy.",
     security:
-      "HTTPS only. Rate limits and managed firewall rules for the portal. The dashboard's hostname accepts requests from the court's network addresses only.",
+      "HTTPS only, with managed firewall rules on everything. Both sites are reachable from the internet, so the dashboard's sign-in pages get a strict rate limit against password guessing.",
   },
   {
     id: "alb",
@@ -110,7 +110,7 @@ export const PARTS: readonly Part[] = [
     reliability:
       "Two tasks in two zones. Staff can work through a zone failure.",
     security:
-      "Reachable from the court network only, then behind sign-in. Like the portal, it has no access of its own to data.",
+      "Reachable from the internet, so sign-in is its whole front line: single sign-on, a second factor and short sessions. Like the portal, it has no access of its own to data, and the API checks the staff member's role on every request.",
   },
   {
     id: "api",
@@ -308,7 +308,7 @@ export interface Link {
 export const LINKS: readonly Link[] = [
   { from: "citizen", to: "route53", via: "looks up the name" },
   { from: "citizen", to: "cloudfront", via: "HTTPS" },
-  { from: "staff", to: "cloudfront", via: "HTTPS, from the court network" },
+  { from: "staff", to: "cloudfront", via: "HTTPS, after signing in" },
   { from: "route53", to: "cloudfront", via: "alias record" },
   { from: "cloudfront", to: "alb", via: "VPC origin" },
   { from: "alb", to: "portal", via: "pages" },
