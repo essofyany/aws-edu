@@ -12,6 +12,7 @@ Interactive lessons on AWS, one service at a time. Short chapters, plain words, 
 | Traffic (Route 53, ACM, load balancers) | `/traffic` | ready |
 | Secrets (Secrets Manager, Parameter Store, KMS) | `/secrets` | ready |
 | Observability (CloudWatch, CloudTrail) | `/observability` | ready |
+| DocumentDB (for MongoDB users) | `/documentdb` | ready |
 
 ## Stack
 

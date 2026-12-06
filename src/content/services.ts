@@ -74,6 +74,14 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
+    slug: "documentdb",
+    name: "DocumentDB",
+    fullName: "Amazon DocumentDB, for MongoDB users",
+    blurb:
+      "Will my MongoDB app still work. How it is built, connecting, compatibility and migration.",
+    ready: true,
+  },
+  {
     slug: "lambda",
     name: "Lambda",
     fullName: "AWS Lambda",
