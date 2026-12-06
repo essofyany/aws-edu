@@ -90,6 +90,14 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
+    slug: "pipeline",
+    name: "Pipeline",
+    fullName: "Deploying with GitHub Actions",
+    blurb:
+      "What reaches production when I push. Keyless login, image tags, revisions, rollbacks and the deploy role.",
+    ready: true,
+  },
+  {
     slug: "lambda",
     name: "Lambda",
     fullName: "AWS Lambda",
