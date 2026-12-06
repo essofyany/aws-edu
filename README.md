@@ -17,6 +17,7 @@ Interactive lessons on AWS, one service at a time. Short chapters, plain words, 
 | Deploy pipeline (GitHub Actions, OIDC, ECR, ECS) | `/pipeline` | ready |
 | Lambda | `/lambda` | ready |
 | CloudFront | `/cloudfront` | ready |
+| Capstone: Front door of the court (all services together) | `/capstone` | ready |
 
 ## Stack
 

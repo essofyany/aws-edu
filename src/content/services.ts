@@ -113,4 +113,12 @@ export const SERVICES: readonly ServiceEntry[] = [
       "Who answers this request, the edge or the origin? Caching, cache keys, TTLs, private origins and releases.",
     ready: true,
   },
+  {
+    slug: "capstone",
+    name: "Capstone",
+    fullName: "Front door of the court",
+    blurb:
+      "Every service working together in one real system, built so that a court filing cannot be lost.",
+    ready: true,
+  },
 ];
