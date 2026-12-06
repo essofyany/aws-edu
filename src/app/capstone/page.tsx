@@ -367,9 +367,10 @@ export default function CapstonePage() {
             <DataPicker />
           </Bench>
           <Note>
-            The entry on emails is a design question, not a rule. You said
-            documents go out as attachments. For protection orders it is worth
-            asking the court whether that is always safe for the applicant.
+            The decision for now is attachments. If the court later asks for
+            links, nothing in the pipeline has to change: the documents already
+            live in the bucket, so the switch is a download page on the portal
+            and a different email template.
           </Note>
         </Chapter>
 

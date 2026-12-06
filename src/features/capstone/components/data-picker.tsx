@@ -24,7 +24,7 @@ const DATA: readonly Situation[] = [
   {
     label: "Emails to the citizen",
     use: "the citizen's mailbox, outside your control",
-    why: "Today the documents travel inside the email as attached files. Once sent, a copy sits in the mailbox for good, and anyone who can open that mailbox can read the whole petition. For a protection order that person may be the one the applicant fears. The alternative is an email that contains no documents, only a link: the applicant opens it, enters the reference number, and downloads the files from the portal. The documents then never leave your bucket, the link can expire, and every download is recorded. It costs the applicant one extra step.",
+    why: "Today the documents travel inside the email as attached files. Once sent, a copy sits in the mailbox for good, and anyone who can open that mailbox can read the whole petition. For a protection order that person may be the one the applicant fears. The alternative is an email that contains no documents, only a link: the applicant opens it, enters the reference number, and downloads the files from the portal. The documents then never leave your bucket, the link can expire, and every download is recorded. It costs the applicant one extra step. This system sends attachments, and can move to links later without changing how documents are made or stored.",
   },
   {
     label: "Logs and metrics",
