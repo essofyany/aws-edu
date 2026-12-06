@@ -6,6 +6,7 @@ import { CapstoneCheckup } from "@/features/capstone/components/capstone-checkup
 import { CapstoneQuiz } from "@/features/capstone/components/capstone-quiz";
 import { DataPicker } from "@/features/capstone/components/data-picker";
 import { DesignCompare } from "@/features/capstone/components/design-compare";
+import { FilingOnce } from "@/features/capstone/components/filing-once";
 import { HeroFiling } from "@/features/capstone/components/hero-filing";
 import { NetworkChecker } from "@/features/capstone/components/network-checker";
 import { SafeguardBoard } from "@/features/capstone/components/safeguard-board";
@@ -155,9 +156,9 @@ export default function CapstonePage() {
             ))}
           </div>
           <Note>
-            Try the case database: one connection. Then the API: it is the only
-            part that touches the database, and the only one the three front
-            ends ever call.
+            Try the case database: two connections, the API for the cases and
+            the e-filing service for its ledger. Then the API: it is the only
+            part that reads a case, and the only one the front ends ever call.
           </Note>
         </Chapter>
 
@@ -220,7 +221,53 @@ export default function CapstonePage() {
           <Bench tag="can a filing still be lost?">
             <SafeguardBoard />
           </Bench>
-          <div className={TWO_UP}>
+          <SubHeading>One submission, one filing</SubHeading>
+          <p>
+            Every submission has its own ID, even two from the same person. The
+            court must receive each one exactly once. A queue cannot promise
+            that by itself, because it may deliver a message twice. So the
+            e-filing service keeps its own record of what it has sent. Start
+            without it and see how a duplicate happens.
+          </p>
+          <Bench tag="try to file it twice">
+            <FilingOnce />
+          </Bench>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
+            <div className={CARD}>
+              <h3 className={CARD_TITLE}>How the ledger works</h3>
+              <ul className={CARD_LIST}>
+                <li>
+                  One collection with a unique index on the submission ID. Two
+                  tasks that try to claim the same ID cannot both succeed.
+                </li>
+                <li>
+                  The claim is written before the call to the court, and marked
+                  filed, with the court&apos;s case number, after it.
+                </li>
+                <li>
+                  The e-filing service&apos;s database user can touch this
+                  collection only. It cannot read a single case.
+                </li>
+              </ul>
+            </div>
+            <div className={CARD}>
+              <h3 className={CARD_TITLE}>The one case it cannot decide</h3>
+              <ul className={CARD_LIST}>
+                <li>
+                  A timeout or a crash leaves an attempt with no answer. The
+                  court may have the filing or not.
+                </li>
+                <li>
+                  If the court can be asked about a submission ID, the service
+                  asks and carries on by itself.
+                </li>
+                <li>
+                  If it cannot, the filing is set aside and an alarm tells a
+                  person. Never twice and never lost, at the price of a phone
+                  call on a rare day.
+                </li>
+              </ul>
+            </div>
             <div className={CARD}>
               <h3 className={CARD_TITLE}>Saving the job with the submission</h3>
               <ul className={CARD_LIST}>
@@ -241,20 +288,20 @@ export default function CapstonePage() {
               </ul>
             </div>
             <div className={CARD}>
-              <h3 className={CARD_TITLE}>A question for the court</h3>
+              <h3 className={CARD_TITLE}>Two questions for the court</h3>
               <ul className={CARD_LIST}>
                 <li>
-                  Does the court&apos;s e-filing interface accept a client
-                  reference and refuse a duplicate? If yes, send the submission
-                  ID and retries are safe.
+                  Can a filing carry your submission ID as a reference, and will
+                  a second filing with the same reference be refused? That would
+                  make the court a second guard.
                 </li>
                 <li>
-                  If not, the e-filing service must ask the court whether a
-                  filing with that reference exists before sending again.
+                  Can you ask whether a filing with a given reference exists?
+                  That removes the phone call.
                 </li>
                 <li>
-                  Settle this with the court early. It is the one guarantee you
-                  cannot build alone.
+                  Neither is required for the design to be safe. Each makes it
+                  need people less often.
                 </li>
               </ul>
             </div>

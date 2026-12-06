@@ -126,3 +126,23 @@ test("running: three zones, replicas and a NAT gateway per zone survive a zone l
   await expect(page.getByTestId("zone-filings")).toHaveText("still flowing");
   await expect(page.getByTestId("zone-documents")).toHaveText("waiting");
 });
+
+test("gaps: a ledger keeps the court from receiving one filing twice", async ({
+  page,
+}) => {
+  const count = page.getByTestId("once-count");
+  const end = page.getByTestId("once-end");
+  await expect(count).toHaveText("2");
+  await expect(end).toHaveText("a duplicate case");
+  await page.locator("#once-ledger").check();
+  await expect(count).toHaveText("1");
+  await expect(end).toHaveText("filed");
+  await page.locator("#once-lookup").uncheck();
+  await expect(count).toHaveText("1");
+  await expect(end).toHaveText("set aside for a person");
+  await page.locator("#once-scenario").selectOption("timeout-not-received");
+  await expect(count).toHaveText("0");
+  await page.locator("#once-lookup").check();
+  await expect(count).toHaveText("1");
+  await expect(end).toHaveText("filed");
+});

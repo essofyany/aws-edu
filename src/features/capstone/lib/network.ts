@@ -103,6 +103,12 @@ export const RULES: readonly Rule[] = [
   },
   {
     from: "efiling",
+    to: "documentdb",
+    port: 27017,
+    why: "Allowed for the filing ledger. Its database user can read and write that one collection and cannot see a single case.",
+  },
+  {
+    from: "efiling",
     to: "court",
     port: 443,
     why: "The e-filing service's outbound rule allows the court's address, through the NAT gateway.",
@@ -123,7 +129,7 @@ export const RULES: readonly Rule[] = [
 
 const DENIED: Partial<Record<NetNode, string>> = {
   documentdb:
-    "The database accepts connections from the API's security group only, and sits in subnets with no route in or out.",
+    "The database accepts connections from the API and from the e-filing service's ledger only, and sits in subnets with no route in or out.",
   docgen:
     "Doc-gen accepts requests from the API only. Nothing else has a reason to ask for a document.",
   efiling:

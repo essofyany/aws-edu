@@ -117,7 +117,7 @@ export const PARTS: readonly Part[] = [
     name: "API",
     aws: "ECS service on Fargate (NestJS)",
     zone: "apps",
-    does: "The core. Validates and stores submissions, serves the dashboard, and runs the background job that gets the documents made. The only part that talks to the database.",
+    does: "The core. Validates and stores submissions, serves the dashboard, and runs the background job that gets the documents made. The only part that reads or writes cases.",
     reliability:
       "Three tasks across zones. It answers the citizen as soon as the submission is safely stored. Calling doc-gen happens afterwards, in a job taken from a queue, so a slow or failed call can simply be tried again.",
     security:
@@ -132,7 +132,7 @@ export const PARTS: readonly Part[] = [
     reliability:
       "A primary and two replicas in three zones, six copies of the data. Failover is automatic. Backups allow a restore to any minute of the last 35 days.",
     security:
-      "In isolated subnets with no route to the internet. Accepts connections from the API only. Encrypted at rest and in transit.",
+      "In isolated subnets with no route to the internet. Accepts connections from the API, and from the e-filing service with a database user that can touch its ledger collection and nothing else. Encrypted at rest and in transit.",
   },
   {
     id: "docqueue",
@@ -185,7 +185,7 @@ export const PARTS: readonly Part[] = [
     reliability:
       "Lets the dashboard show the truth: waiting for documents, with the court, accepted, needs attention.",
     security:
-      "Workers report through this queue so that none of them needs access to the database.",
+      "The services report through this queue so that none of them needs access to the case data.",
   },
   {
     id: "docgen",
@@ -205,7 +205,7 @@ export const PARTS: readonly Part[] = [
     zone: "workers",
     does: "Takes a ready filing, reads its documents from S3 and submits it to the court's e-filing system. Reports the court's answer.",
     reliability:
-      "Two tasks in two zones. It deletes a message only after the court has accepted the filing, and sends the submission ID with every attempt so that a retry cannot file twice.",
+      "Two tasks in two zones. It keeps a ledger with one record per submission ID, written before anything is sent. A submission already filed is skipped, and one whose last attempt has no recorded answer is never sent again on a guess.",
     security:
       "The only part that holds the court's credentials, and the only one allowed to connect to the court's address.",
   },
@@ -329,6 +329,7 @@ export const LINKS: readonly Link[] = [
   { from: "events", to: "statusqueue", via: "everything" },
   { from: "efilingqueue", to: "efiling", via: "filing" },
   { from: "efiling", to: "s3", via: "reads documents" },
+  { from: "efiling", to: "documentdb", via: "its filing ledger, nothing else" },
   { from: "efiling", to: "nat", via: "HTTPS out" },
   { from: "efiling", to: "events", via: "accepted or rejected" },
   { from: "emailqueue", to: "email", via: "email to send" },

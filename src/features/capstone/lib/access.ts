@@ -10,6 +10,7 @@ export type Resource =
   | "secret:database"
   | "secret:court"
   | "secret:mail"
+  | "secret:ledger"
   | "secret:pocketbase"
   | "bucket:read"
   | "bucket:write"
@@ -37,6 +38,7 @@ export const GRANTS: Record<Service, readonly Resource[]> = {
   docgen: ["secret:pocketbase"],
   efiling: [
     "secret:court",
+    "secret:ledger",
     "bucket:read",
     "queue:efiling:receive",
     "topic:publish",

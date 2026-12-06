@@ -58,7 +58,7 @@ const STEPS: readonly WalkStep[] = [
   {
     actor: 3,
     title: "The e-filing service files with the court",
-    text: "It reads the documents from S3 and sends them with the submission details, through the NAT gateway's fixed address. It deletes its message only after the court says yes.",
+    text: "It first records the submission ID in its ledger, which a unique index allows only once. Then it reads the documents from S3 and sends them with the submission details, through the NAT gateway's fixed address. It deletes its message only after the court says yes.",
     wire: "POST court e-filing   client-reference: FDC-2026-004217",
   },
   {

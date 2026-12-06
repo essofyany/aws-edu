@@ -22,20 +22,24 @@ const QUESTIONS: readonly QuizQuestion[] = [
     why: "The queue holds them, the service keeps retrying, and an alarm tells the team they are waiting.",
   },
   {
-    q: "Why is the submission ID sent with every filing attempt?",
+    q: "The e-filing service finds an earlier attempt for a submission ID with no recorded answer. What does it do?",
     options: [
-      "For logging",
-      "So a retry cannot create a second case",
-      "The court requires it for billing",
+      "Sends the filing again",
+      "Asks the court, or sets it aside for a person",
+      "Deletes the message",
     ],
     answer: 1,
-    why: "Queues deliver at least once. The ID lets a repeat be recognised and ignored.",
+    why: "The court may already have it. Sending on a guess is how duplicates happen, and deleting is how filings are lost.",
   },
   {
     q: "Which services can connect to the database?",
-    options: ["All of them", "The API and the dashboard", "Only the API"],
-    answer: 2,
-    why: "The database's security group names the API alone. Workers report back through a queue.",
+    options: [
+      "All of them",
+      "The API, and the e-filing service for its own ledger",
+      "The portal and the dashboard",
+    ],
+    answer: 1,
+    why: "The API holds the cases. The e-filing service has a database user that can touch one collection, its ledger, and no case data.",
   },
   {
     q: "An attacker finds a flaw in the public portal. What can they reach through its IAM role?",

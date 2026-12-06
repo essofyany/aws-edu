@@ -4,7 +4,7 @@ const DATA: readonly Situation[] = [
   {
     label: "Interview answers",
     use: "DocumentDB, and for a moment doc-gen's memory",
-    why: "Encrypted at rest with a key the court controls, and in transit everywhere. Only the API reads the database. Doc-gen receives the details it needs for one document over the private network and keeps none of them. Answers never appear in a URL, a queue message or a log line. Decide how long the court must keep them, and delete or anonymise after that.",
+    why: "Encrypted at rest with a key the court controls, and in transit everywhere. Only the API reads the case data. Doc-gen receives the details it needs for one document over the private network and keeps none of them. Answers never appear in a URL, a queue message or a log line. Decide how long the court must keep them, and delete or anonymise after that.",
   },
   {
     label: "Generated documents",

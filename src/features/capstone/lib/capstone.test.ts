@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blastRadius, can } from "./access";
 import { afterAzLoss } from "./availability";
+import { afterAttempt, decide, runScenario } from "./filing";
 import { canConnect } from "./network";
 import { outcome } from "./reliability";
 import { ALL_SAFEGUARDS, uncovered } from "./safeguards";
@@ -20,8 +21,8 @@ describe("system map", () => {
       expect(neighbors(part.id).length, part.id).toBeGreaterThan(0);
   });
 
-  it("lets only the API reach the database", () => {
-    expect(neighbors("documentdb")).toEqual(["api"]);
+  it("lets the API and the e-filing service's ledger reach the database, and nothing else", () => {
+    expect(neighbors("documentdb").sort()).toEqual(["api", "efiling"]);
   });
 
   it("keeps the workers away from the load balancer", () => {
@@ -169,12 +170,18 @@ describe("network", () => {
     });
   });
 
+  it("lets the e-filing service reach the database for its ledger", () => {
+    expect(canConnect("efiling", "documentdb")).toMatchObject({
+      allowed: true,
+      port: 27017,
+    });
+  });
+
   it("refuses shortcuts to the database", () => {
     for (const source of [
       "portal",
       "dashboard",
       "docgen",
-      "efiling",
       "email",
       "alb",
     ] as const) {
@@ -221,6 +228,15 @@ describe("access (IAM)", () => {
     expect(can("efiling", "secret:mail")).toBe(false);
     expect(can("api", "secret:database")).toBe(true);
     expect(can("docgen", "secret:database")).toBe(false);
+  });
+
+  it("gives the e-filing service a database user of its own, not the API's", () => {
+    expect(can("efiling", "secret:ledger")).toBe(true);
+    expect(can("efiling", "secret:database")).toBe(false);
+    expect(blastRadius("efiling", false).exposes).toEqual([
+      "documents",
+      "court-filing",
+    ]);
   });
 
   it("gives the public-facing sites no AWS permissions at all", () => {
@@ -285,5 +301,131 @@ describe("afterAzLoss", () => {
 
   it("pauses outbound filings when the only NAT gateway was in the lost zone", () => {
     expect(afterAzLoss({ ...good, nat: "single" }).filings).toBe("paused");
+  });
+});
+
+describe("decide: what the e-filing service does with a message", () => {
+  const base = { leaseExpired: true, courtHasLookup: true };
+
+  it("sends a submission it has never tried", () => {
+    expect(decide({ ...base, state: "none" })).toBe("send");
+  });
+
+  it("skips one that is already filed", () => {
+    expect(decide({ ...base, state: "filed" })).toBe("skip");
+  });
+
+  it("waits while another task is in the middle of sending it", () => {
+    expect(decide({ ...base, state: "sending", leaseExpired: false })).toBe(
+      "wait",
+    );
+  });
+
+  it("never resends blindly after an attempt with no recorded answer", () => {
+    expect(decide({ ...base, state: "sending" })).toBe("ask-court");
+    expect(decide({ ...base, state: "sending", courtHasLookup: false })).toBe(
+      "set-aside",
+    );
+  });
+});
+
+describe("afterAttempt", () => {
+  it("records an accepted filing and lets the message go", () => {
+    expect(afterAttempt("accepted")).toEqual({
+      state: "filed",
+      message: "delete",
+    });
+  });
+
+  it("releases the claim when the court clearly refused, so it can be tried again", () => {
+    expect(afterAttempt("refused")).toEqual({
+      state: "none",
+      message: "retry",
+    });
+  });
+
+  it("keeps the claim when there was no answer, because the court may have it", () => {
+    expect(afterAttempt("no-answer")).toEqual({
+      state: "sending",
+      message: "retry",
+    });
+  });
+});
+
+describe("runScenario: how many times the court receives one filing", () => {
+  const ledger = { ledger: true, courtHasLookup: true };
+  const naive = { ledger: false, courtHasLookup: true };
+
+  it("files twice without a ledger when a message is delivered twice", () => {
+    expect(runScenario("duplicate-message", naive)).toEqual({
+      courtReceived: 2,
+      end: "filed",
+    });
+    expect(runScenario("duplicate-message", ledger)).toEqual({
+      courtReceived: 1,
+      end: "filed",
+    });
+  });
+
+  it("files twice without a ledger when the service crashes after the court accepted", () => {
+    expect(runScenario("crash-after-accept", naive).courtReceived).toBe(2);
+    expect(runScenario("crash-after-accept", ledger)).toEqual({
+      courtReceived: 1,
+      end: "filed",
+    });
+  });
+
+  it("sets the filing aside when the outcome is unknown and the court cannot be asked", () => {
+    expect(
+      runScenario("crash-after-accept", {
+        ledger: true,
+        courtHasLookup: false,
+      }),
+    ).toEqual({
+      courtReceived: 1,
+      end: "set-aside",
+    });
+    expect(
+      runScenario("timeout-not-received", {
+        ledger: true,
+        courtHasLookup: false,
+      }),
+    ).toEqual({
+      courtReceived: 0,
+      end: "set-aside",
+    });
+  });
+
+  it("sends again after a timeout once the court confirms it has nothing", () => {
+    expect(runScenario("timeout-not-received", ledger)).toEqual({
+      courtReceived: 1,
+      end: "filed",
+    });
+  });
+
+  it("retries after a clear refusal", () => {
+    expect(runScenario("court-refuses", ledger)).toEqual({
+      courtReceived: 1,
+      end: "filed",
+    });
+    expect(runScenario("court-refuses", naive)).toEqual({
+      courtReceived: 1,
+      end: "filed",
+    });
+  });
+
+  it("never lets the court receive a filing twice with the ledger on", () => {
+    for (const scenario of [
+      "duplicate-message",
+      "crash-after-accept",
+      "timeout-not-received",
+      "court-refuses",
+    ] as const) {
+      for (const courtHasLookup of [true, false]) {
+        expect(
+          runScenario(scenario, { ledger: true, courtHasLookup }).courtReceived,
+        ).toBeLessThanOrEqual(1);
+      }
+    }
   });
 });

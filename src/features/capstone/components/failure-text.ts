@@ -14,7 +14,7 @@ export const FAILURES: Record<
   "efiling-crash": {
     label: "the e-filing service crashes in the middle of a filing",
     queued:
-      "The service had not deleted the message yet, so it reappears and another task files it. The court sees the same submission ID again and does not open a second case.",
+      "The service had not deleted the message yet, so it reappears. Its ledger shows an attempt for this submission ID with no recorded answer, so the next task does not send blindly. It asks the court whether the filing arrived, and sends again only if it did not.",
     direct:
       "The request dies with the process. Nobody knows whether the court received the filing, and nothing will try again.",
   },

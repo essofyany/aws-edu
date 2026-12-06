@@ -20,8 +20,8 @@ const SAFEGUARD: Record<Safeguard, { name: string; text: string }> = {
     text: "A message that fails five times is moved aside, where it waits up to 14 days for a person.",
   },
   idempotency: {
-    name: "The submission ID on every attempt",
-    text: "The court, or the service's own record, recognises a repeat and does not file twice.",
+    name: "A filing ledger keyed by submission ID",
+    text: "The e-filing service records each submission ID before sending. A repeat is skipped, and an attempt with no answer is never sent again on a guess.",
   },
   alarms: {
     name: "Alarms on waiting and on dead letters",
