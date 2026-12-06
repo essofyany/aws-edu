@@ -82,6 +82,14 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
+    slug: "messaging",
+    name: "Messaging",
+    fullName: "SQS, SNS and EventBridge",
+    blurb:
+      "What happens to a message when something breaks. Queues, retries, fan-out, event rules and workers.",
+    ready: true,
+  },
+  {
     slug: "lambda",
     name: "Lambda",
     fullName: "AWS Lambda",
