@@ -34,6 +34,17 @@ pnpm dev            # http://localhost:3000
 | `pnpm build` | Production build (`output: "standalone"`) |
 | `pnpm preview:build <slug>` | One lesson as a single HTML file in `dist/preview/` |
 
+## CI
+
+A ready GitHub Actions workflow (lint, type-check, unit tests, build, then Playwright) is kept in
+`docs/ci-workflow.yml`. To turn it on:
+
+```bash
+mkdir -p .github/workflows
+git mv docs/ci-workflow.yml .github/workflows/ci.yml
+git commit -m "Enable CI" && git push
+```
+
 ## Docker
 
 ```bash
