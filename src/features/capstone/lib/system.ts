@@ -192,9 +192,9 @@ export const PARTS: readonly Part[] = [
     name: "Doc-gen",
     aws: "one EC2 instance with an EBS volume (PocketBase and Fastify)",
     zone: "workers",
-    does: "Generates documents on demand. The API sends the submission details and a format, PDF or DOCX, and doc-gen answers with the finished document.",
+    does: "Generates documents on demand from the court's prepared DOCX templates. The API sends the submission details and a format, PDF or DOCX. Doc-gen fills the template's placeholders with those details and answers with the finished document.",
     reliability:
-      "PocketBase keeps its data in a file on local disk, so this cannot run as two copies. Because it is called from a queue job, its downtime is a delay and not a failure. The volume is snapshotted daily, and an Auto Scaling group of one replaces a failed instance.",
+      "PocketBase keeps its data in a file on local disk, so this cannot run as two copies. Because it is called from a queue job, its downtime is a delay and not a failure. The volume, which holds the templates, is snapshotted daily, and an Auto Scaling group of one replaces a failed instance.",
     security:
       "Accepts requests from the API only, on a private address. It keeps nothing it is sent and has no access to the database, the bucket or any queue. Engineers reach the PocketBase admin through Session Manager.",
   },

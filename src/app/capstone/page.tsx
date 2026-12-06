@@ -200,6 +200,14 @@ export default function CapstonePage() {
             request. If doc-gen is slow or down, the job is tried again and
             nobody sees an error.
           </Note>
+          <Note>
+            The documents come from prepared DOCX templates whose placeholders
+            are filled from the submission, and the citizen never previews them.
+            So no one ever waits on doc-gen. That also covers a bad template: a
+            broken placeholder fails every job the same way, the jobs collect in
+            the dead-letter queue, the alarm fires, and they are sent again once
+            the template is fixed.
+          </Note>
         </Chapter>
 
         <Chapter id="gaps" no="04" title="Closing every gap">

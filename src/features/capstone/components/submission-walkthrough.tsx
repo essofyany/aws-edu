@@ -40,7 +40,7 @@ const STEPS: readonly WalkStep[] = [
   {
     actor: 1,
     title: "A background job asks doc-gen for the documents",
-    text: "The API takes the job, reads the submission and sends doc-gen its details and a format, once for PDF and once for DOCX. Doc-gen answers each request with the finished document. The citizen is long gone, so a slow answer hurts nobody.",
+    text: "The API takes the job, reads the submission and sends doc-gen its details and a format, once for PDF and once for DOCX. Doc-gen fills the placeholders of the court's prepared template and answers each request with the finished document. The citizen is long gone, so a slow answer hurts nobody.",
     wire: 'POST http://docgen.internal/generate   {"format": "pdf", "submission": {…}}   →  200 application/pdf',
   },
   {
