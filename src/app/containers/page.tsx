@@ -91,7 +91,7 @@ export default function ContainersPage() {
       <main className="min-w-0 px-[clamp(16px,4vw,56px)] pb-24">
         <section
           id="start"
-          className="grid scroll-mt-16 gap-[26px] pt-14 pb-10"
+          className="grid scroll-mt-16 grid-cols-[minmax(0,1fr)] gap-[26px] pt-14 pb-10"
         >
           <h1 className="max-w-[13ch] text-[clamp(40px,6.4vw,76px)] font-extrabold tracking-[-0.035em]">
             Will my task <span className="text-accent">start</span>, and{" "}

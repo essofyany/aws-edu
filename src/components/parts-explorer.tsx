@@ -57,6 +57,7 @@ export function PartsExplorer(props: {
               <button
                 type="button"
                 aria-pressed={i === active}
+                aria-label={p.text || "empty field"}
                 onClick={() => setPart(i)}
                 className={`min-w-6 cursor-pointer rounded-t-[5px] border-b-[3px] px-1.5 py-2 ${
                   i === active
@@ -64,7 +65,7 @@ export function PartsExplorer(props: {
                     : "border-line bg-code"
                 }`}
               >
-                {p.text}
+                {p.text || "\u00a0"}
               </button>
             </span>
           ))}

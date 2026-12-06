@@ -58,6 +58,22 @@ export const SERVICES: readonly ServiceEntry[] = [
     ready: true,
   },
   {
+    slug: "secrets",
+    name: "Secrets",
+    fullName: "Secrets Manager, Parameter Store and KMS",
+    blurb:
+      "Who can see this password. Where secrets leak, how they reach a task, and rotation.",
+    ready: true,
+  },
+  {
+    slug: "observability",
+    name: "Observability",
+    fullName: "CloudWatch and CloudTrail",
+    blurb:
+      "Can I see this, or am I blind. Metrics, logs, alarms, and what each service does not show.",
+    ready: true,
+  },
+  {
     slug: "lambda",
     name: "Lambda",
     fullName: "AWS Lambda",

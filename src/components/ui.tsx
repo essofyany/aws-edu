@@ -9,7 +9,7 @@ export function Chapter(props: {
   return (
     <section
       id={props.id}
-      className="grid scroll-mt-16 gap-[18px] border-t border-line pt-14 pb-2"
+      className="grid scroll-mt-16 grid-cols-[minmax(0,1fr)] gap-[18px] border-t border-line pt-14 pb-2"
     >
       <span className="font-mono text-[13px] font-medium text-accent">
         {props.no}
@@ -35,7 +35,7 @@ export function Bench({
   children: ReactNode;
 }) {
   return (
-    <div className="grid min-w-0 gap-4 rounded-[10px] border border-line bg-panel p-5">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 rounded-[10px] border border-line bg-panel p-5">
       {tag && (
         <span className="font-mono text-xs font-semibold tracking-[0.06em] text-accent uppercase">
           Try it · {tag}
