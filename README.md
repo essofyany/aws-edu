@@ -15,6 +15,8 @@ Interactive lessons on AWS, one service at a time. Short chapters, plain words, 
 | DocumentDB (for MongoDB users) | `/documentdb` | ready |
 | Messaging (SQS, SNS, EventBridge) | `/messaging` | ready |
 | Deploy pipeline (GitHub Actions, OIDC, ECR, ECS) | `/pipeline` | ready |
+| Lambda | `/lambda` | ready |
+| CloudFront | `/cloudfront` | ready |
 
 ## Stack
 

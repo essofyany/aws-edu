@@ -101,7 +101,16 @@ export const SERVICES: readonly ServiceEntry[] = [
     slug: "lambda",
     name: "Lambda",
     fullName: "AWS Lambda",
-    blurb: "Code without servers.",
-    ready: false,
+    blurb:
+      "Should this be a function or a container? Handlers, failures, cold starts, cost, limits and concurrency.",
+    ready: true,
+  },
+  {
+    slug: "cloudfront",
+    name: "CloudFront",
+    fullName: "Amazon CloudFront",
+    blurb:
+      "Who answers this request, the edge or the origin? Caching, cache keys, TTLs, private origins and releases.",
+    ready: true,
   },
 ];
